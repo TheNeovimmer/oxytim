@@ -19,9 +19,13 @@
 </svelte:head>
 
 <div>
-	<p class="eyebrow">Administration</p>
-	<h1 class="section-title mt-5">Profil recruteur</h1>
-	<p class="lede mt-3 text-base">Votre nom et votre photo apparaissent sur le site public.</p>
+	<div class="admin-head">
+		<div>
+			<p class="eyebrow">Compte</p>
+			<h1 class="section-title mt-5">Profil recruteur</h1>
+			<p class="lede mt-3 text-base">Votre nom et votre photo apparaissent sur le site public.</p>
+		</div>
+	</div>
 
 	<div class="mt-8 max-w-2xl">
 		{#if form?.error}
@@ -34,12 +38,12 @@
 			</Alert>
 		{/if}
 
-		<Card class="rounded-none border border-rule bg-surface shadow-none">
-			<CardHeader class="border-b border-rule">
+		<Card class="admin-panel gap-0 rounded-none border-0 py-0 shadow-none ring-0">
+			<CardHeader class="border-b border-rule px-6 py-5">
 				<CardTitle class="text-lg tracking-tight">Informations publiques</CardTitle>
 				<CardDescription>Modifiez le nom affiché aux candidats et remplacez votre photo.</CardDescription>
 			</CardHeader>
-			<CardContent>
+			<CardContent class="p-6">
 				<form method="POST" enctype="multipart/form-data" class="space-y-6">
 					<div class="flex items-center gap-5 border-b border-rule pb-6">
 						<Avatar class="h-20 w-20 border border-rule">

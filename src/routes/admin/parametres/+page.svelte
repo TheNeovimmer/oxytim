@@ -20,9 +20,13 @@
 </svelte:head>
 
 <div>
-	<p class="eyebrow">Administration</p>
-	<h1 class="section-title mt-5">Paramètres</h1>
-	<p class="lede mt-3 text-base">Devise utilisée pour afficher les rémunérations sur le site et dans l’espace recruteur.</p>
+	<div class="admin-head">
+		<div>
+			<p class="eyebrow">Configuration</p>
+			<h1 class="section-title mt-5">Paramètres</h1>
+			<p class="lede mt-3 text-base">Devise utilisée pour afficher les rémunérations sur le site et dans l’espace recruteur.</p>
+		</div>
+	</div>
 
 	<div class="mt-8 max-w-2xl">
 		{#if form?.error}
@@ -35,12 +39,12 @@
 			</Alert>
 		{/if}
 
-		<Card class="rounded-none border border-rule bg-surface shadow-none">
-			<CardHeader class="border-b border-rule">
+		<Card class="admin-panel gap-0 rounded-none border-0 py-0 shadow-none ring-0">
+			<CardHeader class="border-b border-rule px-6 py-5">
 				<CardTitle class="text-lg tracking-tight">Devise des salaires</CardTitle>
 				<CardDescription>Choisissez la devise affichée pour les fourchettes de rémunération.</CardDescription>
 			</CardHeader>
-			<CardContent>
+			<CardContent class="p-6">
 				<form method="POST" class="space-y-6">
 					<div class="field">
 						<Label for="devise">Devise</Label>

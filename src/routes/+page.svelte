@@ -23,7 +23,7 @@
 	<meta name="description" content="Rejoignez Oxytim : conseillers clientèle santé, courtage assurance et superviseurs." />
 </svelte:head>
 
-<section class="bg-[#0b1f3a] text-white">
+<section class="bg-navy text-white">
 	<div class="site-shell grid gap-14 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:py-28">
 		<div>
 			<p class="eyebrow on-dark">Nous recrutons</p>
@@ -39,7 +39,7 @@
 			</dl>
 		</div>
 
-		<aside class="border-t-2 border-[#d2631d] bg-[#122b4b] p-8 lg:p-10">
+		<aside class="border-t-2 border-brand bg-navy-2 p-8 lg:p-10">
 			<p class="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">Oxytim · Centre d'appel</p>
 			<h2 class="mt-3 text-2xl font-bold tracking-tight">Un métier de relation, pas de script.</h2>
 			<div class="mt-9 divide-y divide-white/10">
@@ -66,14 +66,14 @@
 		</div>
 		<div class="border-t border-rule">
 			{#each data.postes as poste, index}
-				<article class="group grid gap-4 border-b border-rule py-7 sm:grid-cols-[3rem_1fr_auto] sm:items-start">
+				<article class="job-row group grid gap-4 border-b border-rule py-7 sm:grid-cols-[3rem_1fr_auto] sm:items-start">
 					<span class="font-mono text-xs text-brand-text">{String(index + 1).padStart(2, '0')}</span>
 					<div>
 						<h3 class="text-xl font-bold tracking-tight text-ink">{poste.titre}</h3>
 						<p class="mt-2 max-w-lg leading-7 text-ink-muted">{poste.description}</p>
 					</div>
 					<div class="flex flex-col items-start gap-3 sm:items-end">
-						<p class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">{poste.contrat} · {salaryLabel(poste.salaireMin, poste.salaireMax, data.currency)} · {poste.ville}</p>
+						<p class="job-meta">{poste.contrat} · {salaryLabel(poste.salaireMin, poste.salaireMax, data.currency)} · {poste.ville}</p>
 						<a href={'/candidature?poste=' + poste.id} class="inline-link">Postuler <span aria-hidden="true">→</span></a>
 					</div>
 				</article>
@@ -88,7 +88,7 @@
 			<h2 class="section-title">Un processus simple et transparent</h2>
 			<p class="max-w-sm text-sm leading-6 text-ink-muted">De la candidature à l’intégration, quatre étapes et un interlocuteur identifié.</p>
 		</div>
-		<div class="mt-12 grid gap-8 border-t border-rule pt-8 sm:grid-cols-2 lg:grid-cols-4">
+		<div class="process-grid mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
 			{#each etapes as etape}
 				<div>
 					<span class="font-mono text-xs text-brand-text">{etape.n}</span>
@@ -106,6 +106,6 @@
 			<h2 class="section-title">Prêt à nous rejoindre ?</h2>
 			<p class="lede mt-4">Votre candidature ne prend que quelques minutes. Nous vous répondons sous 5 jours ouvrés.</p>
 		</div>
-		<a href="/candidature" class="inline-flex items-center gap-3 bg-[#0b1f3a] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#142f52]">Remplir le formulaire <span aria-hidden="true">→</span></a>
+		<a href="/candidature" class="inline-flex items-center gap-3 bg-navy px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-navy-2">Remplir le formulaire <span aria-hidden="true">→</span></a>
 	</div>
 </section>

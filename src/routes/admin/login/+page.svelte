@@ -2,10 +2,11 @@
 	import { goto } from '$app/navigation';
 	import { Alert, AlertDescription } from '#lib/components/ui/alert/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Card, CardContent, CardHeader, CardTitle } from '#lib/components/ui/card/index.ts';
+	import { Card, CardContent } from '#lib/components/ui/card/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { authClient } from '#lib/auth-client.ts';
+	import { RiArrowRightLine } from 'remixicon-svelte';
 
 	let email = $state('');
 	let password = $state('');
@@ -29,17 +30,20 @@
 	<title>Connexion — Espace recruteur Oxytim</title>
 </svelte:head>
 
-<div class="site-shell flex justify-center py-20 lg:py-28">
+<div class="flex min-h-screen items-center justify-center bg-canvas px-5 py-16">
 	<div class="w-full max-w-md">
-		<p class="eyebrow">Espace recruteur</p>
-		<h1 class="display mt-5 text-3xl sm:text-4xl">Connexion</h1>
-		<p class="lede mt-4 text-base">Connectez-vous pour consulter les candidatures.</p>
+		<div class="mb-8 flex items-center justify-between gap-4">
+			<img src="/logo.png" alt="Oxytim" class="h-10 w-auto" />
+			<a href="/" class="admin-link text-xs">Voir le site <RiArrowRightLine class="h-3.5 w-3.5" /></a>
+		</div>
 
-		<Card class="mt-8 gap-0 rounded-none border border-rule bg-surface py-0 shadow-none ring-0">
-			<CardHeader class="border-b border-rule px-6 py-5">
-				<CardTitle class="text-base">Accès recruteur</CardTitle>
-			</CardHeader>
-			<CardContent class="px-6 pb-6 pt-6">
+		<Card class="admin-panel gap-0 rounded-none border-0 py-0 shadow-none ring-0">
+			<div class="border-b border-rule bg-navy px-6 py-6 text-white">
+				<p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Espace recruteur</p>
+				<h1 class="mt-2 text-2xl font-bold tracking-tight">Connexion</h1>
+				<p class="mt-2 text-sm text-white/70">Consultez et pilotez les candidatures Oxytim.</p>
+			</div>
+			<CardContent class="p-6">
 				<form class="space-y-5" onsubmit={(event) => { event.preventDefault(); submit(); }}>
 					<div class="field">
 						<Label for="email">E-mail</Label>
@@ -54,8 +58,8 @@
 							<AlertDescription>{error}</AlertDescription>
 						</Alert>
 					{/if}
-					<Button type="submit" class="w-full bg-brand text-white hover:bg-brand-hover" disabled={loading}>
-						{loading ? 'Connexion…' : 'Se connecter'}
+					<Button type="submit" class="w-full gap-2 bg-brand text-white hover:bg-brand-hover" disabled={loading}>
+						{loading ? 'Connexion…' : 'Se connecter'} <RiArrowRightLine class="h-4 w-4" />
 					</Button>
 				</form>
 			</CardContent>

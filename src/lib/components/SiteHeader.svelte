@@ -5,7 +5,7 @@
 	let open = $state(false);
 </script>
 
-<header class="sticky top-0 z-50 border-b border-white/15 bg-[#0b1f3a]">
+<header class="sticky top-0 z-50 border-b border-white/15 bg-navy">
 	<div class="site-shell flex h-16 items-center justify-between gap-6">
 		<a href="/" class="flex items-center gap-3" onclick={() => (open = false)}>
 			<img src="/logo.png" alt="Oxytim" class="h-8 w-auto" />
@@ -33,7 +33,7 @@
 	</div>
 
 	{#if open}
-		<nav class="border-t border-white/15 bg-[#0b1f3a] px-4 py-4 md:hidden" aria-label="Navigation mobile">
+		<nav class="border-t border-white/15 bg-navy px-4 py-4 md:hidden" aria-label="Navigation mobile">
 			<a class="block py-2 text-white/80" href="/#postes" onclick={() => (open = false)}>Nos postes</a>
 			<a class="block py-2 text-white/80" href="/#processus" onclick={() => (open = false)}>Processus</a>
 			<a class="block py-2 text-white/80" href="/contact" onclick={() => (open = false)}>Contact</a>

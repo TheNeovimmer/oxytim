@@ -30,7 +30,7 @@
 	}
 </script>
 
-<form method="POST" class="panel max-w-3xl space-y-6">
+<form method="POST" class="admin-panel max-w-3xl space-y-6 p-6">
 	{#if form?.error}<p class="notice notice-error" role="alert">{form.error}</p>{/if}
 
 	<div class="grid gap-6 sm:grid-cols-2">
